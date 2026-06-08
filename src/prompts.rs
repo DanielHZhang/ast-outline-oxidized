@@ -102,15 +102,15 @@ install, upgrade, scope, import, and subagent decisions.
 pub struct HelpText;
 
 impl HelpText {
-	pub fn general() -> String {
-		format!(
-			"ast-outline — structural outline for source files\n\nCOMMANDS\n    ast-outline outline <paths...>\n    ast-outline show <file|dir|glob> <symbols...>\n    ast-outline digest <paths...>\n    ast-outline grep <pattern> <paths...>\n    ast-outline prompt\n    ast-outline setup-prompt\n    ast-outline --version\n    ast-outline help [topic]\n\nSUPPORTED LANGUAGES\n{}\n",
-			Self::languages_table()
-		)
-	}
+  pub fn general() -> String {
+    format!(
+      "ast-outline — structural outline for source files\n\nCOMMANDS\n    ast-outline outline <paths...>\n    ast-outline show <file|dir|glob> <symbols...>\n    ast-outline digest <paths...>\n    ast-outline grep <pattern> <paths...>\n    ast-outline prompt\n    ast-outline setup-prompt\n    ast-outline --version\n    ast-outline help [topic]\n\nSUPPORTED LANGUAGES\n{}\n",
+      Self::languages_table()
+    )
+  }
 
-	pub fn topic(topic: Option<&str>) -> String {
-		match topic.unwrap_or("") {
+  pub fn topic(topic: Option<&str>) -> String {
+    match topic.unwrap_or("") {
             "outline" => "ast-outline outline — structural overview of source files\n\nUSAGE\n    ast-outline outline <paths...> [--no-private --no-fields --no-docs --no-attrs --no-lines --imports --glob PATTERN --exclude GLOB --no-ignore --json]\n".to_string(),
             "show" => "ast-outline show — extract source of one or more symbols\n\nUSAGE\n    ast-outline show <file|dir|glob> <symbols...> [--no-doc] [--signature | --full] [--json]\n".to_string(),
             "digest" => "ast-outline digest — compact public-API map of a directory\n\nUSAGE\n    ast-outline digest <paths...> [--format names|compact|default|wide --oneline --include-private --include-fields --max-members N --imports --json]\n".to_string(),
@@ -123,13 +123,13 @@ impl HelpText {
             }
             _ => Self::general(),
         }
-	}
+  }
 
-	fn languages_table() -> String {
-		crate::adapters::AdapterRegistry::supported_languages()
-			.into_iter()
-			.map(|(name, exts)| format!("    {:<22} {}", name, exts.join(", ")))
-			.collect::<Vec<_>>()
-			.join("\n")
-	}
+  fn languages_table() -> String {
+    crate::adapters::AdapterRegistry::supported_languages()
+      .into_iter()
+      .map(|(name, exts)| format!("    {:<22} {}", name, exts.join(", ")))
+      .collect::<Vec<_>>()
+      .join("\n")
+  }
 }
